@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Custom Flappy Bird</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-dove"></i>
+                <h1>My <span>Flappy</span> Bird</h1>
+            </div>
+            <div class="sound-info">
+                <i class="fas fa-volume-up"></i>
+                <span>Custom Sounds Ready!</span>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="main-area">
+            <!-- Left Panel - Instructions -->
+            <div class="panel left-panel">
+                <div class="card">
+                    <h3><i class="fas fa-info-circle"></i> How to Play</h3>
+                    <div class="instruction">
+                        <div class="key">SPACE</div>
+                        <span>Press to Fly</span>
+                    </div>
+                    <div class="instruction">
+                        <div class="key">P</div>
+                        <span>Pause Game</span>
+                    </div>
+                    <div class="instruction">
+                        <div class="key">R</div>
+                        <span>Restart Game</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-music"></i> Your Sounds</h3>
+                    <div class="sound-list">
+                        <div class="sound-item" id="flapSoundInfo">
+                            <i class="fas fa-play"></i>
+                            <span>Flap Sound: <span class="status">Ready</span></span>
+                        </div>
+                        <div class="sound-item" id="hitSoundInfo">
+                            <i class="fas fa-bolt"></i>
+                            <span>Hit Sound: <span class="status">Ready</span></span>
+                        </div>
+                        <div class="sound-item" id="gameoverSoundInfo">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Game Over Sound: <span class="status">Ready</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - Game -->
+            <div class="center-panel">
+                <div class="game-container">
+                    <canvas id="gameCanvas" width="800" height="500"></canvas>
+                    
+                    <!-- Start Screen -->
+                    <div class="start-screen" id="startScreen">
+                        <div class="start-content">
+                            <h2>MY CUSTOM BIRD GAME</h2>
+                            <p>Using YOUR sounds & image!</p>
+                            <div class="bird-display" id="birdDisplay">
+                                <!-- Your bird image will show here -->
+                            </div>
+                            <button id="startBtn" class="btn start-btn">
+                                <i class="fas fa-play"></i> START GAME
+                            </button>
+                            <div class="sound-test">
+                                <p>Test Your Sounds:</p>
+                                <div class="test-buttons">
+                                    <button id="testFlap" class="btn test-btn">
+                                        <i class="fas fa-feather-alt"></i> Flap
+                                    </button>
+                                    <button id="testHit" class="btn test-btn">
+                                        <i class="fas fa-bolt"></i> Hit
+                                    </button>
+                                    <button id="testGameOver" class="btn test-btn">
+                                        <i class="fas fa-times"></i> Game Over
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Over Screen -->
+                    <div class="game-over-screen" id="gameOverScreen">
+                        <div class="game-over-content">
+                            <h2><i class="fas fa-skull-crossbones"></i> GAME OVER</h2>
+                            <p class="score-text">Your Score: <span id="finalScore">0</span></p>
+                            <p class="high-score">Best Score: <span id="highScoreDisplay">0</span></p>
+                            <button id="restartBtn" class="btn restart-btn">
+                                <i class="fas fa-redo"></i> PLAY AGAIN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="game-controls">
+                    <button id="pauseBtn" class="btn control-btn">
+                        <i class="fas fa-pause"></i> PAUSE
+                    </button>
+                    <button id="soundToggle" class="btn control-btn">
+                        <i class="fas fa-volume-up"></i> SOUND ON
+                    </button>
+                    <button id="uploadBtn" class="btn control-btn">
+                        <i class="fas fa-upload"></i> UPLOAD SOUNDS
+                    </button>
+                </div>
+
+                <!-- Score Display -->
+                <div class="score-display">
+                    <div class="score-item">
+                        <div class="score-label">SCORE</div>
+                        <div id="score" class="score-value">0</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">LIVES</div>
+                        <div id="lives" class="score-value">3</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">HIGH SCORE</div>
+                        <div id="highScore" class="score-value">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Settings -->
+            <div class="panel right-panel">
+                <div class="card">
+                    <h3><i class="fas fa-cog"></i> Settings</h3>
+                    <div class="setting">
+                        <label>Bird Size:</label>
+                        <input type="range" id="birdSize" min="40" max="80" value="60">
+                    </div>
+                    <div class="setting">
+                        <label>Game Speed:</label>
+                        <input type="range" id="gameSpeed" min="1" max="10" value="3">
+                    </div>
+                    <div class="setting">
+                        <label>Sound Volume:</label>
+                        <input type="range" id="soundVolume" min="0" max="100" value="70">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-image"></i> Your Bird Image</h3>
+                    <div class="image-upload">
+                        <input type="file" id="birdImageUpload" accept="image/*" style="display: none;">
+                        <button id="uploadImageBtn" class="btn upload-btn">
+                            <i class="fas fa-upload"></i> Upload Bird Photo
+                        </button>
+                        <div id="imagePreview" class="image-preview">
+                            <p>No image uploaded</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-file-upload"></i> Upload Sounds</h3>
+                    <div class="sound-upload">
+                        <div class="upload-item">
+                            <label>Flap Sound:</label>
+                            <input type="file" class="sound-upload-input" data-type="flap" accept="audio/*">
+                        </div>
+                        <div class="upload-item">
+                            <label>Hit Sound:</label>
+                            <input type="file" class="sound-upload-input" data-type="hit" accept="audio/*">
+                        </div>
+                        <div class="upload-item">
+                            <label>Game Over Sound:</label>
+                            <input type="file" class="sound-upload-input" data-type="gameover" accept="audio/*">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> | Use your own sounds & images!</p>
+            <p class="hint">Hint: Press SPACE to fly, avoid obstacles!</p>
+        </footer>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="flapAudio"></audio>
+    <audio id="hitAudio"></audio>
+    <audio id="gameOverAudio"></audio>
+
+    <!-- Upload Modal -->
+    <div class="upload-modal" id="uploadModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-upload"></i> Upload Custom Files</h3>
+            <div class="upload-section">
+                <h4>1. Bird Image (PNG/JPG)</h4>
+                <input type="file" id="modalBirdImage" accept="image/*">
+                <div class="preview" id="birdPreview"></div>
+            </div>
+            <div class="upload-section">
+                <h4>2. Sound Files (MP3)</h4>
+                <div class="sound-upload-list">
+                    <div class="sound-item">
+                        <span>Flap Sound:</span>
+                        <input type="file" class="modal-sound" data-type="flap" accept="audio/*">
+                    </div>
+                    <div class="sound-item">
+                        <span>Hit Sound:</span>
+                        <input type="file" class="modal-sound" data-type="hit" accept="audio/*">
+                    </div>
+                    <div class="sound-item">
+                        <span>Game Over Sound:</span>
+                        <input type="file" class="modal-sound" data-type="gameover" accept="audio/*">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="applyFiles" class="btn apply-btn">
+                    <i  class="fas fa-check"></i> Apply Files
+                </button>
+                <button id="closeModal" class="btn cancel-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
